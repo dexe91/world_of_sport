@@ -1,37 +1,51 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 
 app = FastAPI()
 
-USERS: dict[dict[str, str, int, bool]] = {}
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+USERS: dict[str, dict] = {}
 
 class RegistationRequest(BaseModel):
-    name: str = "ФИО"
-    passport: int
+    full_name: str
+    age: int
+    phone: str
+    email: str | None = None
     abonement: str = "Абонемент"
+    goal: str
+    experience: str
+    notes: str | None = None
     paid: bool = False
 
-@app.get("/")
+@app.get("/api/")
 def helloworld():
     return HTTPException(status_code=200)
 
-@app.post("/register/")
+@app.post("/api/register")
 def registration_user(reg: RegistationRequest):
-    if reg.passport in USERS:
+    if reg.phone in USERS:
         raise HTTPException (
             status_code=400,
-            detail="Пользователь с таким паспортом уже существует"
-        )
-    user = {
-        "name": reg.name,
-        "passport": reg.passport,
-        "abonement": reg.abonement,
-        "paid": reg.paid
-    }
-    USERS[reg.passport] = user
+            detail="Пользователь с таким номером телефона уже существует")
+
+    user = reg.model_dump()
+    USERS[reg.phone] = user
 
     return {
         "message": "Пользователь успешно добавлен",
         "user": user
     }
+
+@app.post("/api/clients")
+def all_clients():
+    return {
+        "users": USERS
+    } 

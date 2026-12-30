@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анкета клиента — Фитнес-центр</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+      --error: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+         linear-gradient(rgba(10, 15, 22, 0.72), rgba(10, 15, 22, 0.82)),
+         url("gym-bg.jpg") center / cover fixed no-repeat;
+     }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .row .form-group {
+      flex: 1;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--accent);
+      color: #0f172a;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, opacity 0.2s;
+    }
+
+    button:hover {
+      background-color: var(--accent-hover);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .status.success {
+      display: block;
+      background-color: rgba(34, 197, 94, 0.14);
+      border: 1px solid var(--success);
+      color: #bbf7d0;
+    }
+
+    .status.error {
+      display: block;
+      background-color: rgba(239, 68, 68, 0.14);
+      border: 1px solid var(--error);
+      color: #fecaca;
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hint code {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Анкета клиента</h1>
+    <p class="subtitle">Заполните данные для регистрации в фитнес-центре</p>
+
+    <form id="fitness-form">
+      <div class="form-group">
+        <label for="full_name">ФИО *</label>
+        <input type="text" id="full_name" name="full_name" placeholder="Иван Иванов" required />
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="age">Возраст *</label>
+          <input type="number" id="age" name="age" min="12" max="100" placeholder="25" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Телефон *</label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 999 123-45-67" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="ivan@example.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="goal">Основная цель *</label>
+        <select id="goal" name="goal" required>
+          <option value="">Выберите цель</option>
+          <option value="weight_loss">Снижение веса</option>
+          <option value="muscle_gain">Набор мышечной массы</option>
+          <option value="endurance">Выносливость и кардио</option>
+          <option value="flexibility">Гибкость и восстановление</option>
+          <option value="health">Поддержание формы</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="experience">Уровень подготовки *</label>
+        <select id="experience" name="experience" required>
+          <option value="beginner">Новичок</option>
+          <option value="intermediate">Средний</option>
+          <option value="advanced">Продвинутый</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Пожелания или ограничения</label>
+        <textarea id="notes" name="notes" placeholder="Например: удобное время занятий, травмы, предпочтения по тренеру"></textarea>
+      </div>
+
+      <button type="submit" id="submit-btn">Отправить анкету</button>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <p class="hint">
+      Запрос отправляется методом <code>POST</code> в формате JSON на <code>/api/register</code>.
+      Изменить адрес можно в переменной <code>API_URL</code> внутри скрипта.
+    </p>
+  </div>
+
+
+
+  <script>
+    // Замените URL на адрес вашего FastAPI-сервера (например, http://127.0.0.1:8000/api/clients)
+    const API_URL = "http://127.0.0.1:8000/api/register";
+
+    const form = document.getElementById("fitness-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const statusBox = document.getElementById("status");
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = `status ${type}`;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const payload = {
+        full_name: document.getElementById("full_name").value.trim(),
+        age: Number(document.getElementById("age").value),
+        phone: document.getElementById("phone").value.trim(),
+        email: document.getElementById("email").value.trim() || null,
+        goal: document.getElementById("goal").value,
+        experience: document.getElementById("experience").value,
+        notes: document.getElementById("notes").value.trim() || null,
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Отправка...";
+      statusBox.className = "status";
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await response.json().catch(() => null);
+
+        if (!response.ok) {
+          const detail = data?.detail
+            ? (typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail))
+            : `Ошибка сервера: ${response.status}`;
+          throw new Error(detail);
+        }
+
+        showStatus("Анкета успешно отправлена!", "success");
+        form.reset();
+      } catch (error) {
+        showStatus(`Не удалось отправить анкету: ${error.message}`, "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Отправить анкету";
+      }
+    });
+  </script>
+</body>
+</html>
