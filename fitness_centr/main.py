@@ -14,6 +14,12 @@ app.add_middleware(
 
 USERS: dict[str, dict] = {}
 
+
+class PaymentRequest(BaseModel):
+    phone: str
+    description: str
+
+
 class RegistationRequest(BaseModel):
     full_name: str
     age: int
@@ -44,8 +50,26 @@ def registration_user(reg: RegistationRequest):
         "user": user
     }
 
+
 @app.post("/api/clients")
 def all_clients():
     return {
         "users": USERS
     } 
+
+
+@app.patch("/api/clients/pay")
+def payment_for_client(pq: PaymentRequest):
+    if pq.phone not in USERS:
+        raise HTTPException(
+            status_code=404,
+            message="Пользователь не найден"
+        )
+    USERS[pq.phone].paid == True
+
+    return {
+        "message": f"Пользователь {pq.phone} оплатил абонемент",
+        "user": pq.phone,
+        "description": pq.description
+    }
+    
